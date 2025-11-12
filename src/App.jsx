@@ -1,33 +1,52 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [selectedBook, setSelectedBook] = useState('')
+  const [selectedChapter, setSelectedChapter] = useState('')
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <header>
+        <h1>Bible Study App</h1>
+        <p>Study the Word of God</p>
+      </header>
+
+      <main>
+        <div className="card">
+          <h2>Select a Book</h2>
+          <select
+            value={selectedBook}
+            onChange={(e) => setSelectedBook(e.target.value)}
+          >
+            <option value="">-- Choose a book --</option>
+            <option value="genesis">Genesis</option>
+            <option value="exodus">Exodus</option>
+            <option value="matthew">Matthew</option>
+            <option value="john">John</option>
+            <option value="romans">Romans</option>
+          </select>
+
+          {selectedBook && (
+            <div style={{ marginTop: '1rem' }}>
+              <h3>Select a Chapter</h3>
+              <input
+                type="number"
+                min="1"
+                placeholder="Chapter number"
+                value={selectedChapter}
+                onChange={(e) => setSelectedChapter(e.target.value)}
+              />
+            </div>
+          )}
+
+          {selectedBook && selectedChapter && (
+            <div style={{ marginTop: '1rem' }}>
+              <p>Ready to study {selectedBook.charAt(0).toUpperCase() + selectedBook.slice(1)} Chapter {selectedChapter}</p>
+            </div>
+          )}
+        </div>
+      </main>
     </>
   )
 }
